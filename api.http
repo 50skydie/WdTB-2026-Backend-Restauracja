@@ -1,0 +1,46 @@
+### lista
+GET http://localhost:8080/api/reservations
+
+### jeden element
+GET http://localhost:8080/api/reservations/1
+
+### nieistniejący element → 404
+GET http://localhost:8080/api/reservations/999
+
+### wyszukiwanie po strefie (P1)
+GET http://localhost:8080/api/reservations/search?zone=TERRACE
+
+### raport P3
+GET http://localhost:8080/api/reservations/reports/most-ordered-dishes
+
+### dodanie rezerwacji → 201
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "customerId": 2, "diningTableId": 2, "startsAt": "2027-02-14T19:00:00",
+  "partySize": 3, "deposit": 50.00, "notes": "Walentynki" }
+
+### za mały stolik → 409
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "customerId": 2, "diningTableId": 2, "startsAt": "2027-02-14T19:00:00",
+  "partySize": 5, "deposit": 0 }
+
+### złe dane (data w przeszłości, brak stolika) → 400
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "customerId": 2, "startsAt": "2020-01-01T19:00:00", "partySize": 2, "deposit": 0 }
+
+### potwierdzenie rezerwacji → 200
+PATCH http://localhost:8080/api/reservations/2/status
+Content-Type: application/json
+
+{ "status": "CONFIRMED" }
+
+### niedozwolona zmiana statusu (COMPLETED → CANCELLED) → 409
+PATCH http://localhost:8080/api/reservations/5/status
+Content-Type: application/json
+
+{ "status": "CANCELLED" }

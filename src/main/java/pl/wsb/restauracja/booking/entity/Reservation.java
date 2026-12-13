@@ -68,4 +68,7 @@ public class Reservation {
     @JoinColumn(name = "dining_table_id", nullable = false)
     private DiningTable diningTable;
 
+    public void changeStatus(ReservationStatus status) {
+        this.status = status;
+    }
 }

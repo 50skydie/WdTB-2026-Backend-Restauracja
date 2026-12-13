@@ -10,7 +10,6 @@ import pl.wsb.restauracja.booking.dto.ReservationResponseDTO;
 
 import java.util.List;
 
-// Osoba 2: jedna rezerwacja i raport P3
 @RestController
 @RequestMapping("/api/reservations")
 public class ReservationDetailsController {

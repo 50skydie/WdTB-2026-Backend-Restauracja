@@ -9,7 +9,6 @@ import pl.wsb.restauracja.booking.repository.ReservationRepository;
 
 import java.util.List;
 
-// Osoba 2: jedna rezerwacja i raport P3
 @Service
 @Transactional(readOnly = true)
 public class ReservationDetailsService {
